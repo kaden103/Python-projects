@@ -1,217 +1,442 @@
+/* ---------- Theme ---------- */
+:root {
+    --bg-1: #0b1230;
+    --bg-2: #13235c;
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-strong: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.14);
+    --text: #f3f6ff;
+    --muted: #b6c0e0;
+    --accent: #5adaff;
+    --accent-2: #5468ff;
+    --red: #e23636;
+    --radius: 14px;
+    --gutter: clamp(16px, 4vw, 40px);
+    --font: "Poppins", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    font-family: var(--font);
+    background-color: var(--bg-1);
+    background-image:
+        radial-gradient(1200px 600px at 85% -10%, rgba(84, 104, 255, 0.35), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(226, 54, 54, 0.22), transparent 60%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    text-align: center;
+    padding: clamp(20px, 5vw, 44px) var(--gutter) 12px;
+}
 
 .Title {
-    text-align: center;
     width: fit-content;
-    font-family: "Poppins", "Arial", sans-serif;
-    font-size: clamp(1.5rem, 2vw, 2.25rem);
-    color: #ffffff;
-    background-color: rgba(90, 218, 255, 0.2); /* Subtle background */
-    border-radius: 10px; /* Rounded corners */
-    padding: 10px;
-    margin: 20px auto 0;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add some depth */
-    transition: transform 0.3s, background-color 0.3s; /* Smooth animation on hover */
+    margin: 0 auto;
+    padding: 10px 18px;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    color: #fff;
+    background-color: rgba(90, 218, 255, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, background-color 0.3s;
 }
 
 .Title:hover {
-    transform: scale(1.05); /* Slight zoom effect */
-    background-color: rgba(90, 218, 255, 0.5); /* Change background color */
-    cursor: pointer;
+    transform: scale(1.05);
+    background-color: rgba(90, 218, 255, 0.35);
 }
 
+.tagline {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+}
 
-.start {
+/* ---------- Ribbon ---------- */
+.ribbon {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 10px var(--gutter);
+    background: rgba(11, 18, 48, 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-block: 1px solid var(--border);
+}
+
+.ribbon-track {
+    display: flex;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.ribbon-track::-webkit-scrollbar {
+    display: none;
+}
+
+.ribbon-tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 1rem var(--font);
+    white-space: nowrap;
+    cursor: pointer;
+    scroll-snap-align: center;
+    touch-action: manipulation;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.ribbon-tab:hover {
+    color: var(--text);
+    background: var(--surface-strong);
+}
+
+.ribbon-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.ribbon-tab[aria-selected="true"] {
+    color: #fff;
+    background-image: radial-gradient(100% 100% at 100% 0, var(--accent) 0, var(--accent-2) 100%);
+    box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(58, 65, 111, 0.5) 0 -3px 0 inset;
+}
+
+.tab-count {
+    min-width: 1.5em;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.78rem;
     text-align: center;
+}
+
+/* ---------- Panels ---------- */
+.panels {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 40px) var(--gutter) 48px;
+}
+
+.panel:not([hidden]) {
+    animation: panel-in 0.28s ease-out;
+}
+
+@keyframes panel-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+.panel-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+}
+
+.panel-intro {
+    margin: 6px 0 22px;
+    color: var(--muted);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: clamp(16px, 2.5vw, 24px);
+    align-items: start;
+}
+
+/* ---------- Cards ---------- */
+.card {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(.9rem, 1vw, 1.1rem);
-    width: 100%;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
 }
 
-.start input {
-    padding: 5px;
-    font-size: 1rem;
-    width: 80%;
-    max-width: 280px;
-    border: 1px solid #952424;
-    border-radius: 4px;
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
 }
 
-.start button {
-    font-family: "JetBrains Mono",monospace;
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-    background-image: radial-gradient(100% 100% at 100% 0, #5adaff 0, #5468ff 100%);
-    border-radius: 6px;
-    box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
-    color: #fff;
-    max-width: 160px;
-    padding-left: 1vw;
-    margin-top: 10px;
-    padding-right: 1vw;
+.card-title {
+    margin: 0;
+    font-size: 1.2rem;
 }
 
-
-
-
-.start button:hover {
-  box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
-  transform: translateY(-2px);
-
+.card-text {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
 }
 
-
-
-.start p {
-    max-width: 280px;
-    color: #fff;
-    box-shadow: 0px 2px 1px rgba(0, 0, 0, 0.5); /* Add some depth */
-    border-radius: 3px;
-    font-family: "JetBrains Mono",monospace;
-    font-weight: 700;
-    padding-left: 10px;
-    padding-right: 10px;
-    
+.chip {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(90, 218, 255, 0.16);
+    color: var(--accent);
+    font: 700 0.75rem var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
-input {
-    margin: 10px auto;
-    padding: 5px;
-    border: 1px solid #952424;
-    border-radius: 4px;
+.card-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+.run {
+    margin: 0;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 8px;
+    font: 0.85rem var(--mono);
+    overflow-x: auto;
+}
+
+/* Game card: cover beside the details on wide screens, stacked on phones. */
+.card-game {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(200px, 320px) 1fr;
 }
 
 .GameCover {
-    width: 100%;
-    max-width: 300px;
-    background-color: rgba(90, 218, 255, 0.2); /* Subtle background */
-    border-radius: 10px; /* Rounded corners */
-    padding: 5px;
-    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2); /* Add some depth */
-    transition: transform 0.3s, background-color 0.3s; /* Smooth animation on hover */
+    padding: 12px;
+    background-color: rgba(90, 218, 255, 0.12);
 }
 
 .GameCover img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 10px; /* Rounded corners for the image */
+    border-radius: 10px;
 }
 
-
-
-
-
-
-.game-instructions {
-    width: 100%;
-    max-width: 380px;
-    font-family:  "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 20px;
-    font-weight: 550;
-    color: #000000;
-    outline: #ffffff;
-    font-size: clamp(1rem, 1.2vw, 1.25rem);
-    text-shadow: 2px 2px 5px rgba(19, 16, 201, 0.679);
-}
-
-
-
-.gamebegin{
-  align-items: center;
-  appearance: none;
-  background-image: radial-gradient(100% 100% at 100% 0, #5adaff 0, #5468ff 100%);
-  border: 0;
-  border-radius: 6px;
-  box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
-  box-sizing: border-box;
-  color: #fff;
-  cursor: pointer;
-  display: inline-flex;
-  font-family: "JetBrains Mono",monospace;
-  height: 48px;
-  width: min(100%, 280px);
-  justify-content: center;
-  line-height: 1;
-  list-style: none;
-  overflow: hidden;
-  padding-left: 10px;
-  padding-right: 10px;
-  text-align: left;
-  text-decoration: none;
-  transition: box-shadow .15s,transform .15s;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-  white-space: nowrap;
-  will-change: box-shadow,transform;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  margin-top: 20px;
-}
-
-.gamebegin:focus {
-  box-shadow: #3c4fe0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+.gamebegin {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    width: min(100%, 280px);
+    padding: 0 20px;
+    border: 0;
+    border-radius: 6px;
+    background-image: radial-gradient(100% 100% at 100% 0, var(--accent) 0, var(--accent-2) 100%);
+    box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, rgba(58, 65, 111, 0.5) 0 -3px 0 inset;
+    color: #fff;
+    font: 700 clamp(1rem, 1.5vw, 1.2rem) var(--mono);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition: box-shadow 0.15s, transform 0.15s;
 }
 
 .gamebegin:hover {
-  box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
-  transform: translateY(-2px);
+    box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+    transform: translateY(-2px);
 }
 
 .gamebegin:active {
-  box-shadow: #3c4fe0 0 3px 7px inset;
-  transform: translateY(2px);
+    box-shadow: #3c4fe0 0 3px 7px inset;
+    transform: translateY(2px);
 }
 
-
-
-body {
-    min-height: 100vh;
-    width: 100vw;
-    height: 100vh;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background: linear-gradient(45deg, #5e63b6 15%, #ffffff 15%, #005689);
-    overflow-x: hidden;
-    margin: 0;
+.gamebegin:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 
-.page-layout {
-    display: grid;
-    grid-template-columns: minmax(180px, 300px) minmax(230px, 380px) minmax(220px, 300px);
-    justify-content: center;
-    align-items: start;
-    gap: clamp(24px, 5vw, 72px);
-    padding: clamp(32px, 7vw, 80px) 24px;
+.game-instructions summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 6px 0;
 }
 
-.game-panel {
+.controls {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.controls th,
+.controls td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.controls th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.notes {
+    margin: 10px 0 0;
+    padding-left: 1.2em;
+    color: var(--muted);
+}
+
+/* Bitcoin calculator */
+.start label {
+    color: var(--muted);
+}
+
+.field-row {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    gap: 8px;
 }
 
-@media (max-width: 850px) {
-    .page-layout {
-        grid-template-columns: repeat(2, minmax(220px, 1fr));
+.start input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.start input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.start button {
+    height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    background-image: radial-gradient(100% 100% at 100% 0, var(--accent) 0, var(--accent-2) 100%);
+    box-shadow: rgba(58, 65, 111, 0.5) 0 -3px 0 inset;
+    color: #fff;
+    font: 700 1rem var(--mono);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.start button:hover {
+    transform: translateY(-1px);
+}
+
+.amount {
+    margin: 0;
+    min-height: 1.4em;
+    font: 700 1rem var(--mono);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    padding: 20px var(--gutter) calc(20px + env(safe-area-inset-bottom));
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.site-footer a {
+    color: var(--muted);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    .card-game {
+        grid-template-columns: 1fr;
     }
 
-    .start {
-        grid-column: 1 / -1;
+    .GameCover {
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .gamebegin {
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .ribbon-track {
+        width: 100%;
+    }
+
+    .ribbon-track {
+        gap: 2px;
+    }
+
+    .ribbon-tab {
+        flex: 1 0 auto;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 12px;
+        font-size: 0.95rem;
+    }
+
+    /* Counts make the ribbon too wide for a phone; the panels still show every item. */
+    .tab-count {
+        display: none;
     }
 }
 
-@media (max-width: 550px) {
-    .page-layout {
-        grid-template-columns: minmax(0, 1fr);
-        padding-inline: 20px;
+@media (prefers-reduced-motion: reduce) {
+    .panel:not([hidden]) {
+        animation: none;
     }
 
-    .game-instructions,
-    .start {
-        grid-column: auto;
-        justify-self: center;
+    .Title,
+    .gamebegin,
+    .ribbon-tab {
+        transition: none;
     }
 }
